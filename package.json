@@ -1,0 +1,50 @@
+{
+  "name": "pagemap",
+  "version": "0.1.0",
+  "description": "Summaries, diagrams and charts for the page you are on.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "compile": "tsc && npm run build",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build.mjs --e2e && node e2e/smoke.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "package": "npm run build && node scripts/package.mjs",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/root-Shubh/pagemap.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/root-Shubh/pagemap/issues"
+  },
+  "homepage": "https://github.com/root-Shubh/pagemap#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@mozilla/readability": "^0.6.0",
+    "elkjs": "^0.12.2",
+    "openai": "^7.80.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.10",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fflate": "^0.8.4",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.10.0"
+  },
+  "private": true
+}

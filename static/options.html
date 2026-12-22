@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PageMap settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <h1>PageMap settings</h1>
+    <form id="form">
+      <label for="engine">AI engine</label>
+      <select id="engine">
+        <option value="none">Off (offline views only)</option>
+        <option value="claude">Claude</option>
+        <option value="openai">OpenAI</option>
+        <option value="builtin">Chrome built-in AI (on this computer)</option>
+      </select>
+      <fieldset>
+        <legend>Claude</legend>
+        <label for="claudeKey">API key</label>
+        <input id="claudeKey" type="password" autocomplete="off" />
+        <label for="claudeModel">Model</label>
+        <select id="claudeModel"></select>
+      </fieldset>
+      <fieldset>
+        <legend>OpenAI</legend>
+        <label for="openaiKey">API key</label>
+        <input id="openaiKey" type="password" autocomplete="off" />
+        <label for="openaiModel">Model</label>
+        <input id="openaiModel" list="models" autocomplete="off" />
+        <datalist id="models"></datalist>
+        <button id="list" type="button">List my models</button>
+      </fieldset>
+      <fieldset>
+        <legend>GitHub (optional)</legend>
+        <label for="githubToken">Token, for private repositories and higher limits</label>
+        <input id="githubToken" type="password" autocomplete="off" />
+      </fieldset>
+      <button type="submit" class="primary">Save</button>
+      <span id="saved" role="status"></span>
+    </form>
+    <p class="meta">
+      Keys are kept in this browser only and are sent only to the service they belong to. Page text
+      is sent to Claude or OpenAI only when you press “Explain with AI”.
+    </p>
+    <script src="options.js"></script>
+  </body>
+</html>
