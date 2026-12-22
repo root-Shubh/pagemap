@@ -1,4 +1,4 @@
-import ELK from "elkjs/lib/elk.bundled.js";
+import type { ELK as Elk, ELKConstructorArguments } from "elkjs/lib/elk-api";
 import { provider } from "../ai";
 import { pagePrompt, repoPrompt, SCHEMA, toAnalysis } from "../ai/prompt";
 import { outlineDiagram } from "../analyze/headings";
@@ -14,13 +14,15 @@ import { loadSettings } from "../settings";
 import type { Analysis, Diagram, PageData, Table } from "../types";
 import { h, safeUrl } from "./dom";
 
+// Loaded by sidepanel.html from the library's own file, which keeps it unmodified.
+declare const ELK: new (args?: ELKConstructorArguments) => Elk;
 const elk = new ELK();
 const main = document.getElementById("content")!;
 const status = document.getElementById("status")!;
 const ai = document.getElementById("ai") as HTMLButtonElement;
 const note = document.getElementById("ai-note")!;
 
-// Set only by the browser tests, which open the panel as a tab.
+// Set when the panel is open as its own tab (phones), naming the page to read.
 const forcedTab = Number(new URLSearchParams(location.search).get("tabId")) || undefined;
 
 let run = 0;

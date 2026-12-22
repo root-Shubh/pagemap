@@ -1,6 +1,6 @@
 # PageMap
 
-A Chrome and Edge side panel that turns the page you're on into a summary, diagrams and charts.
+A browser extension for Chrome, Edge, Brave and Firefox that turns the page you're on into a summary, diagrams and charts.
 
 | On this page         | You get, offline                                                              | With an AI engine, also                                    |
 | -------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -18,7 +18,7 @@ npm ci
 npm run build
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the `dist` folder. Click the PageMap icon on any page. Use **Allow on all sites** in the panel if you want it to follow you between tabs without clicking the icon.
+Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the `dist/chromium` folder. For Firefox and phones, see [docs/publishing.md](docs/publishing.md). Click the PageMap icon on any page. Use **Allow on all sites** in the panel if you want it to follow you between tabs without clicking the icon.
 
 ## AI engines
 
@@ -32,7 +32,8 @@ Off by default. Pick one in **Settings**:
 
 - Browser pages (`chrome://`), web stores and the built-in PDF viewer can't be read.
 - Offline repository maps follow imports in up to 80 source files. Without a token, GitHub allows 60 requests an hour.
-- Firefox and Safari are not supported.
+- Safari is not supported yet. Chrome and Brave on phones do not run extensions.
+- Firefox and Edge for Android builds have not been tried on a device.
 
 ## Development
 

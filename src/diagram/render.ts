@@ -178,7 +178,7 @@ export async function diagramView(elk: ELK, diagram: Diagram): Promise<HTMLEleme
     { passive: false },
   );
   view.addEventListener("pointerdown", (e) => {
-    if ((e.target as Element).closest(".node")) return;
+    if (e.pointerType !== "mouse" || (e.target as Element).closest(".node")) return;
     view.setPointerCapture(e.pointerId);
     const start = { x: e.clientX + view.scrollLeft, y: e.clientY + view.scrollTop };
     const move = (m: PointerEvent) => {

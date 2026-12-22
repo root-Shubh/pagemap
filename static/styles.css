@@ -143,7 +143,7 @@ ul {
   cursor: grab;
   border: 1px solid var(--line);
   border-radius: 8px;
-  touch-action: none;
+  touch-action: auto;
 }
 .canvas svg {
   display: block;
@@ -313,4 +313,18 @@ fieldset {
 }
 fieldset button {
   margin-top: 8px;
+}
+
+/* Phones and the panel opened as a tab. */
+body.panel {
+  height: 100dvh;
+  max-width: 900px;
+  margin: 0 auto;
+}
+@media (pointer: coarse) {
+  button,
+  select,
+  input {
+    min-height: 40px;
+  }
 }

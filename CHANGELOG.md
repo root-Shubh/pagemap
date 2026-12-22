@@ -6,3 +6,4 @@
 - Architecture maps for GitHub repositories, with clickable files.
 - Optional AI explanations with Claude, OpenAI or Chrome's built-in AI.
 - Diagram zoom, pan, SVG download and Mermaid copy.
+- Firefox build, a tab view for phones, and store packages.

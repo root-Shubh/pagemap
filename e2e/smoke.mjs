@@ -128,6 +128,15 @@ try {
   await panel.locator("#content").evaluate((el) => (el.scrollTop = 0));
   await panel.screenshot({ path: join(shots, "article-ai.png") });
 
+  // Phone width, as on Android where the panel is its own tab.
+  await panel.setViewportSize({ width: 360, height: 740 });
+  await panel.waitForTimeout(300);
+  const overflow = await panel.evaluate(() => document.body.scrollWidth - window.innerWidth);
+  assert.ok(overflow <= 0, `the panel is ${overflow}px wider than a phone`);
+  await panel.screenshot({ path: join(shots, "phone.png") });
+  await panel.setViewportSize({ width: 1280, height: 800 });
+  await panel.screenshot({ path: join(shots, "store-1280x800.png") });
+
   const options = await context.newPage();
   options.on("pageerror", (e) => errors.push(e.message));
   await options.goto(`chrome-extension://${id}/options.html`);
