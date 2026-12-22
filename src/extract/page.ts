@@ -100,14 +100,17 @@ export function extractPage(doc: Document, url: string, selection = ""): PageDat
   };
 }
 
-const BLOCKS = "p, li, h1, h2, h3, h4, h5, h6, blockquote, pre, dd, dt, figcaption";
+const BLOCKS = "p, li, h1, h2, h3, h4, h5, h6, blockquote, dd, dt, figcaption";
 
 /** Text with one line per block, so sentences from different blocks don't run together. */
 function blockText(root: Element | null): string {
   if (!root) return "";
-  const lines = Array.from(root.querySelectorAll(BLOCKS))
+  // Code blocks and diagram sources are not prose; they would surface as "key sentences".
+  const prose = root.cloneNode(true) as Element;
+  prose.querySelectorAll("pre, .mermaid, script, style").forEach((el) => el.remove());
+  const lines = Array.from(prose.querySelectorAll(BLOCKS))
     .filter((el) => !el.querySelector(BLOCKS) && !el.closest("nav, header, footer, aside"))
     .map((el) => clean(el.textContent))
     .filter(Boolean);
-  return lines.length > 3 ? lines.join("\n") : clean(root.textContent);
+  return lines.length > 3 ? lines.join("\n") : clean(prose.textContent);
 }

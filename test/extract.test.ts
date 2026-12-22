@@ -27,6 +27,7 @@ describe("extractPage", () => {
       rows: [["Jan", "10"]],
     });
     expect(page.mermaid).toHaveLength(1);
+    expect(page.text).not.toContain("flowchart");
   });
   it("leaves the live page unchanged", () => {
     expect(doc.querySelector("nav")).not.toBeNull();
