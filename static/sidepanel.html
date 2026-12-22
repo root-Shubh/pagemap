@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PageMap</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="panel">
+    <header>
+      <button id="ai" type="button" class="primary" disabled>Explain with AI</button>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="settings" type="button">Settings</button>
+      <p id="ai-note" class="meta"></p>
+    </header>
+    <p id="status" role="status"></p>
+    <main id="content"></main>
+    <footer><button id="allow" type="button" hidden>Allow on all sites</button></footer>
+    <script src="elk.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
