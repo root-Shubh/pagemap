@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtemp, mkdir, readFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -133,21 +133,36 @@ try {
   await options.goto(`chrome-extension://${id}/options.html`);
   assert.equal(await options.locator("#claudeModel").inputValue(), "claude-opus-5-6");
 
-  // A real repository. Skipped when offline or rate limited, unless E2E_REPO=required.
-  const repo = await panelFor("https://github.com/root-Shubh/sv_devtools");
-  await repo.locator(".diagram, #status.error").first().waitFor({ timeout: 60_000 });
-  if (await repo.locator(".diagram").count()) {
-    assert.ok((await repo.locator(".node.link").count()) > 10);
-    assert.ok((await repo.locator("path.edge").count()) > 5);
-    await repo.setViewportSize({ width: 900, height: 1100 });
-    await repo.getByRole("button", { name: "Fit" }).click();
-    await repo.waitForTimeout(300);
-    await repo.screenshot({ path: join(shots, "repo.png") });
-  } else {
-    const why = await repo.locator("#status").textContent();
-    assert.notEqual(process.env.E2E_REPO, "required", why);
-    console.log("repository check skipped:", why);
-  }
+  // A repository page. GitHub is faked from this project's own source, so the
+  // check never depends on the network or on GitHub's rate limit.
+  const files = (await readdir("src", { recursive: true, withFileTypes: true }))
+    .filter((f) => f.isFile())
+    .map((f) => join(f.parentPath, f.name).replaceAll("\\", "/"));
+  await context.route("https://github.com/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<title>repo</title>" }),
+  );
+  await context.route("https://api.github.com/**", (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname.endsWith("/readme")) return route.fulfill({ body: "# PageMap" });
+    if (pathname.includes("/git/trees/")) {
+      return route.fulfill({
+        json: { tree: files.map((path) => ({ type: "blob", path, size: 100 })) },
+      });
+    }
+    return route.fulfill({ json: { default_branch: "develop", description: "Test repository" } });
+  });
+  await context.route("https://raw.githubusercontent.com/**", async (route) => {
+    const path = new URL(route.request().url()).pathname.split("/").slice(4).join("/");
+    await route.fulfill({ body: await readFile(path, "utf8") });
+  });
+  const repo = await panelFor("https://github.com/example/pagemap");
+  await repo.locator(".diagram").waitFor();
+  assert.ok((await repo.locator(".node.link").count()) > 10);
+  assert.ok((await repo.locator("path.edge").count()) > 5);
+  await repo.setViewportSize({ width: 900, height: 1100 });
+  await repo.getByRole("button", { name: "Fit" }).click();
+  await repo.waitForTimeout(300);
+  await repo.screenshot({ path: join(shots, "repo.png") });
   assert.deepEqual(errors, []);
   assert.ok((await readFile(join(shots, "article.png"))).length > 10_000);
   console.log("smoke test passed");
